@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shanthia personalis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body { height: 100%; overflow: hidden; }
+
+        body {
+            background: #faf9f7;
+            font-family: 'EB Garamond', Georgia, serif;
+            color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2.5rem 3rem;
+            gap: 1.5rem;
+        }
+
+        /* ── Title ── */
+        .title-block {
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .botanical-title {
+            font-size: 1.6rem;
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 0.03em;
+        }
+
+        .botanical-subtitle {
+            margin-top: 0.3rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #aaa;
+        }
+
+        hr.divider {
+            border: none;
+            border-top: 1px solid #ddd;
+            width: 36px;
+            margin: 0.6rem auto 0;
+        }
+
+        /* ── Plant illustration ── */
+        .plant-wrapper {
+            position: relative;
+            display: inline-block;
+            flex-shrink: 1;
+            cursor: zoom-in;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        .botanical-image {
+            display: block;
+            max-height: calc(100vh - 12rem);
+            max-width: 100%;
+            width: auto;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        /* ── SVG label styles ── */
+        .label-group {
+            cursor: zoom-in;
+            pointer-events: all;
+        }
+
+        .stem-line, .end-tick {
+            stroke: #3a3530;
+            stroke-width: 0.6;
+            stroke-opacity: 0.7;
+            fill: none;
+        }
+
+        .dot {
+            fill: #3a3530;
+            fill-opacity: 0.7;
+        }
+
+        .lbl-name {
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: 20px;
+            fill: #1a1a1a;
+            letter-spacing: 0.07em;
+        }
+
+        .lbl-desc {
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: 15px;
+            fill: #1a1a1a;
+            font-style: italic;
+        }
+
+        .label-group:hover .lbl-name {
+            fill: #000;
+            text-decoration: underline;
+        }
+
+        .label-group:hover .stem-line,
+        .label-group:hover .end-tick {
+            stroke: #1a1a1a;
+            stroke-opacity: 1;
+        }
+
+        .label-group:hover .dot {
+            fill: #1a1a1a;
+            fill-opacity: 1;
+        }
+
+        /* ── Footer ── */
+        footer {
+            font-size: 0.68rem;
+            font-style: italic;
+            color: #ccc;
+            letter-spacing: 0.05em;
+            text-align: center;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="title-block">
+        <p class="botanical-title">Shanthia personalis</p>
+        <p class="botanical-subtitle">Personal Portfolio</p>
+        <hr class="divider">
+    </div>
+
+    <div class="plant-wrapper">
+        <img src="nasturtium.png"
+             alt="Botanical illustration of a flowering plant with roots"
+             class="botanical-image">
+
+        <!--
+            SVG coordinate system: viewBox="0 0 400 700"
+            Approximates the image's natural aspect ratio (~4:7).
+            Labels sit within the image's generous white margins.
+        -->
+        <svg class="overlay"
+             viewBox="0 0 400 700"
+             preserveAspectRatio="xMidYMid meet"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <!-- ① ABOUT — flower at top -->
+            <g class="label-group" aria-label="About">
+                <circle class="dot" cx="204" cy="127" r="2.2"/>
+                <line class="stem-line" x1="206" y1="127" x2="305" y2="127"/>
+                <line class="end-tick" x1="305" y1="122" x2="305" y2="132"/>
+                <text class="lbl-name" x="311" y="131">About</text>
+                <text class="lbl-desc"  x="311" y="153">bio & hello</text>
+            </g>
+
+            <!-- ② PROJECTS — leaves at mid-stem -->
+            <g class="label-group" aria-label="Projects">
+                <circle class="dot" cx="183" cy="370" r="2.2"/>
+                <line class="stem-line" x1="181" y1="370" x2="82" y2="370"/>
+                <line class="end-tick" x1="82" y1="365" x2="82" y2="375"/>
+                <text class="lbl-name" x="78" y="374" text-anchor="end">Projects</text>
+                <text class="lbl-desc"  x="78" y="396" text-anchor="end">work & making</text>
+            </g>
+
+            <!-- ③ RESOURCES — roots at bottom -->
+            <g class="label-group" aria-label="Resources">
+                <circle class="dot" cx="206" cy="603" r="2.2"/>
+                <line class="stem-line" x1="208" y1="603" x2="305" y2="603"/>
+                <line class="end-tick" x1="305" y1="598" x2="305" y2="608"/>
+                <text class="lbl-name" x="311" y="607">Resources</text>
+                <text class="lbl-desc"  x="311" y="629">links & inspirations</text>
+            </g>
+
+        </svg>
+    </div>
+
+    <footer>
+        <a href="https://en.wikipedia.org/wiki/Hilma_af_Klint" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px solid #ddd;">Hilma af Klint</a> &thinsp;&middot;&thinsp; watercolor &thinsp;&middot;&thinsp; public domain
+    </footer>
+
+    <script>
+        const wrapper = document.querySelector('.plant-wrapper');
+
+        wrapper.addEventListener('click', function (e) {
+            const rect = this.getBoundingClientRect();
+            const relY = (e.clientY - rect.top) / rect.height;
+
+            // Divide the plant into three vertical zones
+            let href, originY;
+            if (relY < 0.30) {
+                href    = 'about.html';
+                originY = '15%';          // zoom toward the flower
+            } else if (relY < 0.72) {
+                href    = 'projects.html';
+                originY = '50%';          // zoom toward the leaves
+            } else {
+                href    = 'resources.html';
+                originY = '85%';          // zoom toward the roots
+            }
+
+            // Calculate scale so the image fills the viewport
+            const scale = Math.max(
+                window.innerWidth  / rect.width,
+                window.innerHeight / rect.height
+            ) * 1.2;
+
+            this.style.transformOrigin = `50% ${originY}`;
+            this.style.transform       = `scale(${scale})`;
+
+            setTimeout(() => { window.location.href = href; }, 680);
+        });
+    </script>
+</body>
+</html>
